@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>TITAN ESPORTS | Free Fire Tournaments</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">T</span><span>TITAN <b>ESPORTS</b></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+  <nav id="nav">
+    <a href="#tournaments">Tournaments</a><a href="#results">Results</a>
+    <a href="#leaderboard">Leaderboard</a><a href="#register">Register</a>
+    <button class="outline-btn" id="adminOpen">Admin Login</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">THE BATTLE STARTS HERE</p>
+      <h1>PLAY. COMPETE.<br><span>DOMINATE.</span></h1>
+      <p class="hero-copy">Join TITAN ESPORTS Free Fire tournaments. Build your squad, show your skills and climb the leaderboard.</p>
+      <div class="hero-actions"><a class="primary-btn" href="#tournaments">Explore tournaments <span>→</span></a><a class="text-link" href="#register">Register your team</a></div>
+      <div class="hero-stats"><div><strong>SOLO</strong><small>Individual battles</small></div><div><strong>SQUAD</strong><small>Team battles</small></div><div><strong>ESPORTS</strong><small>Play with respect</small></div></div>
+    </div>
+    <div class="hero-art" aria-label="Esports graphic"><div class="ring ring-one"></div><div class="ring ring-two"></div><div class="hero-emblem">T<span>★</span></div><div class="art-label">TITAN<br>ARENA</div></div>
+  </section>
+
+  <section class="section" id="tournaments">
+    <div class="section-heading"><div><p class="eyebrow">FIND YOUR MATCH</p><h2>Upcoming <span>Tournaments</span></h2></div><span class="live-pill">● OPEN EVENTS</span></div>
+    <div class="filters">
+      <select id="modeFilter"><option value="">All modes</option><option>Solo</option><option>Squad</option></select>
+      <select id="entryFilter"><option value="">All entry types</option><option>Free</option><option>Paid</option></select>
+    </div>
+    <div id="tournamentList" class="tournament-grid"><p class="muted">Loading tournaments…</p></div>
+  </section>
+
+  <section class="section split-section" id="register">
+    <div><p class="eyebrow">CLAIM YOUR SPOT</p><h2>Player <span>Registration</span></h2><p class="muted">Choose an event and submit your player or squad details. Check the event rules before registering.</p>
+      <div class="info-card"><b>Registration checklist</b><p>Use the correct in-game name and UID. Squad registrations should include all four players. Never share your game password or OTP.</p></div>
+    </div>
+    <form id="registrationForm" class="panel form-panel">
+      <label>Tournament<select id="regTournament" name="tournament_id" required><option value="">Select tournament</option></select></label>
+      <label>Team / Player name<input name="team_name" required maxlength="60" placeholder="Enter team or player name"></label>
+      <label>Captain name<input name="captain_name" required maxlength="60" placeholder="Full name"></label>
+      <label>Captain WhatsApp number<input name="contact" required maxlength="20" placeholder="Contact number"></label>
+      <label>Captain Free Fire UID<input name="captain_uid" required maxlength="30" placeholder="In-game UID"></label>
+      <div id="squadFields" class="hidden">
+        <label>Player 2 name + UID<input name="player2" maxlength="100" placeholder="Name - UID"></label>
+        <label>Player 3 name + UID<input name="player3" maxlength="100" placeholder="Name - UID"></label>
+        <label>Player 4 name + UID<input name="player4" maxlength="100" placeholder="Name - UID"></label>
+      </div>
+      <label class="check-label"><input type="checkbox" required> I confirm these details are correct and agree to follow the tournament rules.</label>
+      <button class="primary-btn full" type="submit">Submit registration</button>
+      <p id="registrationMessage" class="form-message" role="status"></p>
+    </form>
+  </section>
+
+  <section class="section" id="results">
+    <div class="section-heading"><div><p class="eyebrow">LATEST UPDATES</p><h2>Match <span>Results</span></h2></div></div>
+    <div id="resultsList" class="results-list"><p class="muted">Loading results…</p></div>
+  </section>
+
+  <section class="section" id="leaderboard">
+    <div class="section-heading"><div><p class="eyebrow">TOP PERFORMERS</p><h2>Leaderboard</h2></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Rank</th><th>Player / Team</th><th>Tournament</th><th>Points</th></tr></thead><tbody id="leaderboardBody"><tr><td colspan="4">Loading leaderboard…</td></tr></tbody></table></div>
+  </section>
+</main>
+
+<footer><a class="brand" href="#"><span class="brand-mark">T</span><span>TITAN <b>ESPORTS</b></span></a><p>Play fair. Respect every player. Compete with sportsmanship.</p><small>Independent community tournament platform. Not affiliated with Garena or Free Fire.</small></footer>
+
+<div class="modal hidden" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="adminClose" aria-label="Close">×</button>
+    <div id="loginPanel"><p class="eyebrow">RESTRICTED AREA</p><h2 id="adminTitle">Admin <span>Login</span></h2>
+      <form id="loginForm"><label>Email<input type="email" name="email" required></label><label>Password<input type="password" name="password" required></label><button class="primary-btn full">Sign in</button><p id="loginMessage" class="form-message"></p></form>
+    </div>
+    <div id="dashboardPanel" class="hidden">
+      <div class="dashboard-title"><div><p class="eyebrow">CONTROL ROOM</p><h2>Admin <span>Dashboard</span></h2></div><button class="outline-btn" id="logoutBtn">Log out</button></div>
+      <form id="tournamentForm" class="admin-form">
+        <h3>Add tournament</h3><input name="title" required placeholder="Tournament title">
+        <div class="two-col"><select name="mode"><option>Solo</option><option>Squad</option></select><select name="entry_type"><option>Free</option><option>Paid</option></select></div>
+        <div class="two-col"><input name="entry_fee" type="number" min="0" placeholder="Entry fee (₹)" value="0"><input name="max_slots" type="number" min="1" placeholder="Slots" value="48"></div>
+        <input name="match_at" type="datetime-local" required><textarea name="description" placeholder="Rules / details"></textarea>
+        <button class="primary-btn full">Publish tournament</button>
+      </form>
+      <h3>Manage tournaments</h3><div id="adminTournamentList" class="admin-list"></div>
+      <form id="resultForm" class="admin-form"><h3>Publish result</h3><input name="player_team" required placeholder="Winning player / team"><input name="tournament_name" required placeholder="Tournament name"><input name="points" type="number" min="0" required placeholder="Points"><button class="primary-btn full">Publish result</button></form>
+      <h3>Recent registrations</h3><div id="adminRegistrations" class="admin-list"></div>
+      <p id="adminMessage" class="form-message"></p>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
